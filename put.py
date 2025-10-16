@@ -1,0 +1,32 @@
+from http.server import BaseHTTPRequestHandler, HTTPServer
+import json
+data =[
+    {
+        "name": "Sam Larry",
+        "track": "AI Developer"
+    }
+]
+
+
+class BasicAPI(BaseHTTPRequestHandler):
+    def send_data(self, payload, status = 201):
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.end_headers()
+        self.wfile.write(json.dumps(payload).encode())
+        
+    def do_PUT(self):
+        content_size = int(self.headers.get("Content-Length", 0))
+        parsed_data = self.rfile.read(content_size)
+        
+        put_data = json.loads(parsed_data)
+        data.append(put_data) # saving to database
+        self.send_data({
+            "message": "Data Received",
+            "data": put_data
+        })
+        
+def run():
+    HTTPServer(('localhost', 7000),BasicAPI).serve_forever()
+print('application is running')
+run()

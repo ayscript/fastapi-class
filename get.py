@@ -3,7 +3,7 @@ import json
 
 data = [
     {
-        "name": "John Jones",
+        "name": "John Doe",
         "track": "AI Developer"
     }
 ]

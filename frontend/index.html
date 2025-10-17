@@ -14,7 +14,7 @@
       const name = document.getElementById("name");
       const track = document.getElementById("track");
       async function fetchData() {
-        let res = await fetch("http://localhost:8000");
+        let res = await fetch("http://127.0.0.1:8000/get_details");
         let data = await res.json();
 
         name.textContent = data[0].name;
